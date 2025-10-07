@@ -2,8 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./index.css";
-
-
+import App from './app';
 
 
 // Import your pages
@@ -17,40 +16,24 @@ import Not from "./landing_page/Notfound";
 import Navbar from "./landing_page/Navbar";
 import Footer from "./landing_page/Footer";
 
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <BrowserRouter>
-    <Navbar />
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/about" element={<AboutPage />} />
+   
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/about" element={<AboutPage />} />
 
-      {/* Protected Routes (Require JWT token to access) */}
-      <Route
-        path="/product"
-        element={
-         
-            <ProductsPage />
-         
-        }
-      />
-      <Route
-        path="/pricing"
-        element={
-          
-            <PricingPage />
-          
-        }
-      />
+        {/* Protected Routes */}
+        <Route path="/product" element={<ProductsPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
 
-
-
-
-      <Route path="/support" element={<SupportPage />} />
-      <Route path="*" element={<Not />} />
-    </Routes>
-    <Footer />
+        <Route path="/support" element={<SupportPage />} />
+        <Route path="*" element={<Not />} />
+      </Routes>
+      <Footer />
+  
   </BrowserRouter>
 );
